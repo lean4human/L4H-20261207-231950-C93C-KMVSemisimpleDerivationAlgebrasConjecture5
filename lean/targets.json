@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261207-231950-C93C-KMVSemisimpleDerivationAlgebrasConjecture5",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $k$ be an algebraically closed field of characteristic zero, and let $A$ be a finite-dimensional evolution algebra over $k$. If the Lie algebra $\\operatorname{Der}_k(A)$ is semisimple, prove that there exist an integer $r\\geq 0$ and integers $m_1,\\ldots,m_r\\geq 3$ such that\n$$\n\\operatorname{Der}_k(A)\\cong\\bigoplus_{i=1}^{r}\\mathfrak{so}_{m_i}(k)\n$$\nas Lie algebras over $k$. Here $\\mathfrak{so}_{m}(k)$ consists of the $m\\times m$ matrices $X$ over $k$ satisfying $X^{\\mathsf T}=-X$, with the commutator bracket. The empty direct sum is the zero Lie algebra.",
+          "title": "Kaygorodov–Martín González–Viruel Conjecture 5 on semisimple derivation algebras",
+          "value": "The conjecture gives a uniform restriction on semisimple derivation Lie algebras of finite-dimensional evolution algebras, including those with higher-dimensional squares. It identifies their possible summands in terms of the classical orthogonal Lie algebras."
+        },
+        "zh": {
+          "statement": "设 $k$ 为特征零的代数闭域，$A$ 为 $k$ 上的有限维演化代数。若导子李代数 $\\operatorname{Der}_k(A)$ 半单，证明存在整数 $r\\geq 0$ 和整数 $m_1,\\ldots,m_r\\geq 3$，使得\n$$\n\\operatorname{Der}_k(A)\\cong\\bigoplus_{i=1}^{r}\\mathfrak{so}_{m_i}(k)\n$$\n为 $k$ 上的李代数同构。这里 $\\mathfrak{so}_{m}(k)$ 由 $k$ 上满足 $X^{\\mathsf T}=-X$ 的 $m\\times m$ 矩阵 $X$ 构成，李括号为交换子。空直和表示零李代数。",
+          "title": "Kaygorodov、Martín González 与 Viruel 的半单导子李代数猜想（猜想 5）",
+          "value": "猜想统一约束有限维演化代数的半单导子李代数，也涵盖平方空间维数大于一的情形。它把可能出现的直和项归结为经典正交李代数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ivan Kaygorodov",
+          "Cándido Martín González",
+          "Antonio Viruel"
+        ],
+        "locator": "arXiv:2610.22248v1, §2.3, Conjecture 5, p. 28. Natural basis in §1.1, p. 3.",
+        "path": "README.md",
+        "prior_credit": "Kaygorodov, Martín González and Viruel, Proposition 14, realize the individual orthogonal Lie algebras. Calderón Martín, Fernández Ouaridi and Kaygorodov (arXiv:2303.00862v1, §5) give block equations for derivations of non-degenerate evolution algebras. TrureTuring supplies the Lean necessity argument in SemisimpleDerivationClassification.result at 5946c2135a8058501e3e5253290a7f766ae1443c.",
+        "revision": "22b8f06d7b21e50f9ae41015ec753d874e9121e6",
+        "sha256": "b0e3a567ce01027bc7293d59f31927f7393b5d949aaabb6b971a071e4c3cd954"
+      },
+      "state": "preparing",
+      "target_digest": "8e1c422a68adfddd325829c28bbecffa3b603f8b26be27f863e38d8ca45c2479"
+    }
+  }
 }
