@@ -24,6 +24,30 @@
           "value": "猜想统一约束有限维演化代数的半单导子李代数，也涵盖平方空间维数大于一的情形。它把可能出现的直和项归结为经典正交李代数。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero-dimensional and degenerate inputs are in scope. There is no square-rank restriction. The empty sum handles zero derivations, while the explicitly stated size bound applies to every actual summand.",
+        "correspondence": {
+          "conclusion": "There exist finitely many sizes at least three and a k-Lie isomorphism with the direct sum of the corresponding orthogonal Lie algebras, including the empty sum.",
+          "correspondence": "The natural-basis definition, field conditions, derivations, semisimplicity, direction, and all summand sizes agree with the original conjecture. The seven clause anchors are literal slices of the API-locked manuscript and Lean file.",
+          "definitions": "§1.1 defines the natural basis by off-diagonal products vanishing and records commutativity. The frozen derivative definition is the Leibniz carrier in linear endomorphisms with their commutator. Orthogonal.mem_so confirms the frozen matrix definition.",
+          "hypotheses": "Every algebraically closed characteristic-zero k and every finite-dimensional k-vector space with a bilinear product satisfying the evolution-algebra predicate are quantified. The derivation Lie algebra must be semisimple.",
+          "reviewer": "site-review-wc50U2RwlsZ-ge15DK3DzLGimMUBE872BBeUVnmubDI",
+          "scope": "This is the necessity assertion of Conjecture 5. Proposition 14 gives particular realizations. The broader realization questions for nilpotent and solvable Lie algebras in Question 36 are distinct.",
+          "source_statement": "arXiv:2610.22248v1, §2.3, Conjecture 5, p. 28. ‘Let k be algebraically closed of characteristic 0. If Der(A) is semisimple for a finite-dimensional evolution algebra A, then Der(A) ≅ ⨁_i so_{m_i} with m_i ≥ 3.’ Symbols are transcribed from the displayed text."
+        },
+        "dependencies": "The target uses only four Mathlib imports. The original author's evidence is used for the scope and nonvacuity assessment. Proof verification for the separately cited TrureTuring declaration concerns a later proof submission.",
+        "domains": "The field and underlying vector space are quantified as small Lean types. The product is a bilinear map over that field on the whole finite-dimensional space. The finite basis and finite index set can be reindexed by finite ordinal types.",
+        "evidence": {
+          "audit_sha256": "0c28344a746be8ccd9a60895f5ecd3cedbdfd0ea176c857bc3fde3a26a01a660",
+          "owner_pull_request": 1,
+          "proposal_sha256": "729413f8075a1ae862661b5221a816e7b6902fcd72a35f7c1b6c55c4bfdc2c2e"
+        },
+        "nonvacuity": "Proposition 14 gives a nonzero semisimple derivation algebra so_n(k) for each n ≥ 3 by taking e_i² = u and u² = u. In §1.6.2 the paper also records zero derivations for perfect algebras in characteristic zero.",
+        "preparer": "site-publication-22b8f06d7b21e50f9ae41015ec753d874e9121e6",
+        "reviewer": "site-review-wc50U2RwlsZ-ge15DK3DzLGimMUBE872BBeUVnmubDI",
+        "source_sha256": "b0e3a567ce01027bc7293d59f31927f7393b5d949aaabb6b971a071e4c3cd954",
+        "target_digest": "8e1c422a68adfddd325829c28bbecffa3b603f8b26be27f863e38d8ca45c2479"
+      },
       "source": {
         "authors": [
           "Ivan Kaygorodov",
@@ -36,7 +60,7 @@
         "revision": "22b8f06d7b21e50f9ae41015ec753d874e9121e6",
         "sha256": "b0e3a567ce01027bc7293d59f31927f7393b5d949aaabb6b971a071e4c3cd954"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8e1c422a68adfddd325829c28bbecffa3b603f8b26be27f863e38d8ca45c2479"
     }
   }

@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "All algebraically closed characteristic-zero fields in the stated Lean universe are admitted, with no choice of a particular field.",
+      "clause": "base-field",
+      "conclusion": "The conclusion is a Lie algebra isomorphism linear over that same k.",
+      "definitions": "Field, IsAlgClosed and CharZero specify exactly the three field conditions.",
+      "dependencies": "The binder uses Mathlib and Lean field classes. No upstream theorem is required by the target.",
+      "hypotheses": "The field is algebraically closed of characteristic zero, as in the first sentence of Conjecture 5.",
+      "nonvacuity": "An algebraic closure of the rationals meets these conditions.",
+      "quantifiers": "The paper's ‘Let k’ is universal. The Lean instances are quantified with the field.",
+      "scope_and_credit": "§2.3, p. 28, ‘Let k be algebraically closed of characteristic 0.’",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "V may be zero-dimensional. No unit, associativity, perfectness, nondegeneracy, or square dimension is imposed.",
+      "clause": "finite-dimensional-algebra",
+      "conclusion": "The conclusion classifies the derivations of this same product, independently of choices of basis.",
+      "definitions": "The curried linear map is a k-bilinear multiplication on V. FiniteDimensional is the finite-dimensional vector-space condition.",
+      "dependencies": "The product uses Mathlib linear maps. This definition does not require an associative algebra structure.",
+      "hypotheses": "The product satisfies IsEvolutionAlgebra. A natural basis can be chosen for any algebra in the source's domain.",
+      "nonvacuity": "The algebras A_n of Proposition 14 are finite-dimensional instances.",
+      "quantifiers": "V, its k-vector space structure, and the product μ range universally after fixing k.",
+      "scope_and_credit": "§2.3, p. 28, ‘for a finite-dimensional evolution algebra A’, with the algebra notion in §1.1, p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty bases and vanishing basis squares are allowed. Finite dimensionality gives finite basis cardinality.",
+      "clause": "natural-basis",
+      "conclusion": "The basis certifies an evolution algebra. The resulting Lie equivalence is stated on the entire derivation algebra.",
+      "definitions": "Module.Basis is a vector-space basis. A bilinear product with these off-diagonal zeros is commutative by expansion on that basis.",
+      "dependencies": "Mathlib Module.Basis and Lean's equality and quantifiers suffice.",
+      "hypotheses": "The explicit commutativity conjunct records the paper's stated property and introduces no additional restriction.",
+      "nonvacuity": "Proposition 14 uses natural basis e_1, …, e_n, u with e_i² = u and u² = u.",
+      "quantifiers": "The condition is existential in the index type and basis and universal for distinct indices of that basis.",
+      "scope_and_credit": "§1.1, p. 3, ‘called a natural basis, such that e_i e_j = 0 whenever i ≠ j’ and ‘Evolution algebras are commutative’.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All derivations are allowed, including zero. There is no diagonal, inner, or invertibility condition.",
+      "clause": "derivations-and-bracket",
+      "conclusion": "The closure fields prove closure under zero, addition, scaling and the commutator. Thus the carrier inherits the Lie algebra in the conjecture.",
+      "definitions": "Module.End is the linear endomorphism algebra. The local LieRing.ofAssociativeRing instance and Module.End.mul_apply give the composition commutator.",
+      "dependencies": "Ring.lie_def gives XY − YX. The target proves closure directly using linearity, bilinearity and cancellation.",
+      "hypotheses": "Only the Leibniz condition defines membership in the carrier.",
+      "nonvacuity": "For Proposition 14, the derivations are the skew-symmetric matrices extended by u ↦ 0, as also described in §2.1.11.",
+      "quantifiers": "The carrier includes every linear endomorphism satisfying the identity for all x and y.",
+      "scope_and_credit": "Conjecture 5 uses Der(A) in its usual sense, as surveyed in §1.6.2, p. 11. The Leibniz rule and bracket are explicit definitions in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero Lie algebra has trivial solvable radical and satisfies the antecedent.",
+      "clause": "semisimplicity",
+      "conclusion": "Only in the semisimple case does the target require the orthogonal decomposition.",
+      "definitions": "The derivations form a subspace of End_k(V), hence are finite-dimensional. In characteristic zero, IsSemisimple is equivalent to having trivial solvable radical.",
+      "dependencies": "Mathlib's IsSemisimple.instHasTrivialRadical gives one direction. CartanCriterion and the IsKilling.instSemisimple instance give the other in finite dimension and characteristic zero. Both instantiated directions were checked on the frozen definitions.",
+      "hypotheses": "The condition is on the Lie algebra of derivations, independently of the structure of A as an evolution algebra.",
+      "nonvacuity": "Proposition 14 gives nonzero semisimple instances for n ≥ 3. The source also records zero derivations for perfect algebras in characteristic zero.",
+      "quantifiers": "Semisimplicity is an antecedent for each k, V and μ with the stated evolution-algebra structure.",
+      "scope_and_credit": "§2.3, p. 28, ‘If Der(A) is semisimple’. Text under Definitions and assumptions spells out the conventional meaning.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement permits so_4 and repeated sizes. Over the stated field, nondegenerate symmetric forms of any fixed finite dimension are equivalent to the identity form.",
+      "clause": "orthogonal-decomposition",
+      "conclusion": "Nonempty of ≃ₗ⁅k⁆ asserts existence of a k-linear bracket-preserving isomorphism, which is the conclusion in §2.3.",
+      "definitions": "Orthogonal.so uses skew adjoints for the identity matrix. Mathlib Orthogonal.mem_so identifies them with matrices X satisfying Xᵀ = −X. DirectSum uses the componentwise Lie bracket.",
+      "dependencies": "Mathlib.Algebra.Lie.Classical supplies Orthogonal.so, and Mathlib.Algebra.Lie.DirectSum supplies the Lie direct sum.",
+      "hypotheses": "The sum concerns Der_k(A) under the conjecture's two antecedents.",
+      "nonvacuity": "Proposition 14 explicitly realizes a single so_m(k) and uses the identity form on its m-dimensional span.",
+      "quantifiers": "One k-Lie equivalence witnesses the decomposition after the number and sizes of its summands have been chosen.",
+      "scope_and_credit": "§2.3, p. 28, ‘then Der(A) ≅ ⨁_i so_{m_i} with m_i ≥ 3’. This is the necessity assertion cited by the semisimple subquestion in §2.2.5, Question 36.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "so_0 and so_1 are zero in characteristic zero, and so_2 is one-dimensional abelian. The explicit minimum is three. r = 0 covers Der(A) = 0.",
+      "clause": "summand-sizes-and-empty-sum",
+      "conclusion": "Finite dimension allows a finite index set because each permitted orthogonal summand has positive dimension. The given Lie equivalence is onto the whole sum.",
+      "definitions": "Fin r indexes r summands. Fin 0 is empty, and the empty direct sum is the zero Lie algebra.",
+      "dependencies": "The size condition is natural-number order and needs no further theory or imported result.",
+      "hypotheses": "The lower bound applies to every actual summand.",
+      "nonvacuity": "The empty case occurs for perfect algebras in characteristic zero (§1.6.2). Proposition 14 provides r = 1 examples with sizes at least three.",
+      "quantifiers": "Existential r and m choose a single finite list whose every size is at least three.",
+      "scope_and_credit": "The bound m_i ≥ 3 is verbatim in §2.3, p. 28, and the empty-sum convention accounts for the zero case already present in §1.6.2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "729413f8075a1ae862661b5221a816e7b6902fcd72a35f7c1b6c55c4bfdc2c2e",
+  "repository": "lean4human/L4H-20261207-231950-C93C-KMVSemisimpleDerivationAlgebrasConjecture5",
+  "reviewer_operation": "site-review-wc50U2RwlsZ-ge15DK3DzLGimMUBE872BBeUVnmubDI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full sentence of arXiv:2610.22248v1 Conjecture 5 is ‘Let k be algebraically closed of characteristic 0. If Der(A) is semisimple for a finite-dimensional evolution algebra A, then Der(A) ≅ ⨁_i so_{m_i} with m_i ≥ 3.’ The basis definition from §1.1 and the standard Lie-algebra meanings of Der and semisimple are included. Proposition 14 and §2.1.11 prove and formalize a family of examples. The source-and-status paragraph following Conjecture 5 explicitly leaves the general necessity open in this version. The reference from Question 36 keeps that necessity distinct from the larger realization problem. The target retains every condition and its implication direction, and the empty sum implements the zero case recorded in §1.6.2. The English and Chinese publication text use these same conditions.",
+  "source_digest": "b0e3a567ce01027bc7293d59f31927f7393b5d949aaabb6b971a071e4c3cd954",
+  "target_id": "proposition"
+}
