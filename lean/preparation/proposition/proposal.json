@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k$ be an algebraically closed field of characteristic zero",
+      "id": "base-field",
+      "lean_fragment": "∀ (k : Type) [Field k] [IsAlgClosed k] [CharZero k]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $A$ be a finite-dimensional evolution algebra over $k$",
+      "id": "finite-dimensional-algebra",
+      "lean_fragment": "(V : Type) [AddCommGroup V] [Module k V] [FiniteDimensional k V]\n    (μ : V →ₗ[k] V →ₗ[k] V),\n    KMVConjecture5.IsEvolutionAlgebra μ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a natural basis $(e_i)$ with $e_i e_j=0$ whenever $i\\ne j$",
+      "id": "natural-basis",
+      "lean_fragment": "(∀ x y, μ x y = μ y x) ∧\n    ∃ (ι : Type) (b : Module.Basis ι k V), ∀ i j, i ≠ j → μ (b i) (b j) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A derivation is a $k$-linear map $D\\colon A\\to A$ with $D(xy)=D(x)y+xD(y)$. The bracket on derivations is $[D,E]=D\\circ E-E\\circ D$.",
+      "id": "derivations-and-bracket",
+      "lean_fragment": "carrier := {D | ∀ x y, D (μ x y) = μ (D x) y + μ x (D y)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Semisimplicity means that the solvable radical of this finite-dimensional Lie algebra is zero.",
+      "id": "semisimplicity",
+      "lean_fragment": "LieAlgebra.IsSemisimple k (KMVConjecture5.derivations μ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{Der}_k(A)\\cong\\bigoplus_{i=1}^{r}\\mathfrak{so}_{m_i}(k)",
+      "id": "orthogonal-decomposition",
+      "lean_fragment": "Nonempty\n        (KMVConjecture5.derivations μ ≃ₗ⁅k⁆\n          ⨁ i : Fin r, LieAlgebra.Orthogonal.so (Fin (m i)) k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exist an integer $r\\geq 0$ and integers $m_1,\\ldots,m_r\\geq 3$",
+      "id": "summand-sizes-and-empty-sum",
+      "lean_fragment": "∃ (r : ℕ) (m : Fin r → ℕ), (∀ i, 3 ≤ m i) ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-22b8f06d7b21e50f9ae41015ec753d874e9121e6",
+  "reading": {
+    "en": {
+      "contribution": "The proposition formalizes the necessary decomposition into orthogonal Lie algebras, including the zero derivation algebra and arbitrary evolution-algebra products.",
+      "credit": "Ivan Kaygorodov, Cándido Martín González and Antonio Viruel state Conjecture 5 and construct the individual orthogonal examples in Proposition 14 of arXiv:2610.22248v1. Calderón Martín, Fernández Ouaridi and Kaygorodov give prior derivation equations in §5 of arXiv:2303.00862v1. The fixed TrureTuring result is cited separately as a proposed formal solution.",
+      "motivation": "Conjecture 5 asks which Lie algebras can occur when the derivations of a finite-dimensional evolution algebra form a semisimple Lie algebra.",
+      "statement": "Let $k$ be an algebraically closed field of characteristic zero, and let $A$ be a finite-dimensional evolution algebra over $k$. If the Lie algebra $\\operatorname{Der}_k(A)$ is semisimple, prove that there exist an integer $r\\geq 0$ and integers $m_1,\\ldots,m_r\\geq 3$ such that\n$$\n\\operatorname{Der}_k(A)\\cong\\bigoplus_{i=1}^{r}\\mathfrak{so}_{m_i}(k)\n$$\nas Lie algebras over $k$. Here $\\mathfrak{so}_{m}(k)$ consists of the $m\\times m$ matrices $X$ over $k$ satisfying $X^{\\mathsf T}=-X$, with the commutator bracket. The empty direct sum is the zero Lie algebra.",
+      "title": "Kaygorodov–Martín González–Viruel Conjecture 5 on semisimple derivation algebras"
+    },
+    "zh": {
+      "contribution": "该命题形式化半单导子李代数必须分解为正交李代数直和的断言，涵盖任意有限维演化代数乘法及零导子李代数。",
+      "credit": "Ivan Kaygorodov、Cándido Martín González 和 Antonio Viruel 在 arXiv:2610.22248v1 中提出猜想 5，并在命题 14 构造各个正交李代数的实例。Calderón Martín、Fernández Ouaridi 和 Kaygorodov 在 arXiv:2303.00862v1 第 5 节给出相关导子方程。所引固定版本的 TrureTuring 定理是另行核验的形式化解答。",
+      "motivation": "猜想 5 考察有限维演化代数的导子李代数在半单情形下可以具有怎样的结构。",
+      "statement": "设 $k$ 为特征零的代数闭域，$A$ 为 $k$ 上的有限维演化代数。若导子李代数 $\\operatorname{Der}_k(A)$ 半单，证明存在整数 $r\\geq 0$ 和整数 $m_1,\\ldots,m_r\\geq 3$，使得\n$$\n\\operatorname{Der}_k(A)\\cong\\bigoplus_{i=1}^{r}\\mathfrak{so}_{m_i}(k)\n$$\n为 $k$ 上的李代数同构。这里 $\\mathfrak{so}_{m}(k)$ 由 $k$ 上满足 $X^{\\mathsf T}=-X$ 的 $m\\times m$ 矩阵 $X$ 构成，李括号为交换子。空直和表示零李代数。",
+      "title": "Kaygorodov、Martín González 与 Viruel 的半单导子李代数猜想（猜想 5）"
+    }
+  },
+  "repository": "lean4human/L4H-20261207-231950-C93C-KMVSemisimpleDerivationAlgebrasConjecture5",
+  "review_scope": {
+    "boundary_cases": "Zero-dimensional and degenerate inputs are in scope. There is no square-rank restriction. The empty sum handles zero derivations, while the explicitly stated size bound applies to every actual summand.",
+    "correspondence": {
+      "conclusion": "There exist finitely many sizes at least three and a k-Lie isomorphism with the direct sum of the corresponding orthogonal Lie algebras, including the empty sum.",
+      "correspondence": "The natural-basis definition, field conditions, derivations, semisimplicity, direction, and all summand sizes agree with the original conjecture. The seven clause anchors are literal slices of the API-locked manuscript and Lean file.",
+      "definitions": "§1.1 defines the natural basis by off-diagonal products vanishing and records commutativity. The frozen derivative definition is the Leibniz carrier in linear endomorphisms with their commutator. Orthogonal.mem_so confirms the frozen matrix definition.",
+      "hypotheses": "Every algebraically closed characteristic-zero k and every finite-dimensional k-vector space with a bilinear product satisfying the evolution-algebra predicate are quantified. The derivation Lie algebra must be semisimple.",
+      "reviewer": "site-review-wc50U2RwlsZ-ge15DK3DzLGimMUBE872BBeUVnmubDI",
+      "scope": "This is the necessity assertion of Conjecture 5. Proposition 14 gives particular realizations. The broader realization questions for nilpotent and solvable Lie algebras in Question 36 are distinct.",
+      "source_statement": "arXiv:2610.22248v1, §2.3, Conjecture 5, p. 28. ‘Let k be algebraically closed of characteristic 0. If Der(A) is semisimple for a finite-dimensional evolution algebra A, then Der(A) ≅ ⨁_i so_{m_i} with m_i ≥ 3.’ Symbols are transcribed from the displayed text."
+    },
+    "dependencies": "The target uses only four Mathlib imports. The original author's evidence is used for the scope and nonvacuity assessment. Proof verification for the separately cited TrureTuring declaration concerns a later proof submission.",
+    "domains": "The field and underlying vector space are quantified as small Lean types. The product is a bilinear map over that field on the whole finite-dimensional space. The finite basis and finite index set can be reindexed by finite ordinal types.",
+    "nonvacuity": "Proposition 14 gives a nonzero semisimple derivation algebra so_n(k) for each n ≥ 3 by taking e_i² = u and u² = u. In §1.6.2 the paper also records zero derivations for perfect algebras in characteristic zero.",
+    "preparer": "site-publication-22b8f06d7b21e50f9ae41015ec753d874e9121e6",
+    "reviewer": "site-review-wc50U2RwlsZ-ge15DK3DzLGimMUBE872BBeUVnmubDI",
+    "source_sha256": "b0e3a567ce01027bc7293d59f31927f7393b5d949aaabb6b971a071e4c3cd954",
+    "target_digest": "8e1c422a68adfddd325829c28bbecffa3b603f8b26be27f863e38d8ca45c2479"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ivan Kaygorodov",
+      "Cándido Martín González",
+      "Antonio Viruel"
+    ],
+    "locator": "arXiv:2610.22248v1, §2.3, Conjecture 5, p. 28. Natural basis in §1.1, p. 3.",
+    "path": "README.md",
+    "prior_credit": "Kaygorodov, Martín González and Viruel, Proposition 14, realize the individual orthogonal Lie algebras. Calderón Martín, Fernández Ouaridi and Kaygorodov (arXiv:2303.00862v1, §5) give block equations for derivations of non-degenerate evolution algebras. TrureTuring supplies the Lean necessity argument in SemisimpleDerivationClassification.result at 5946c2135a8058501e3e5253290a7f766ae1443c.",
+    "revision": "22b8f06d7b21e50f9ae41015ec753d874e9121e6",
+    "sha256": "b0e3a567ce01027bc7293d59f31927f7393b5d949aaabb6b971a071e4c3cd954"
+  },
+  "source_digest": "b0e3a567ce01027bc7293d59f31927f7393b5d949aaabb6b971a071e4c3cd954",
+  "sources": {
+    "README.md": {
+      "sha256": "b0e3a567ce01027bc7293d59f31927f7393b5d949aaabb6b971a071e4c3cd954"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Lie.Classical\nimport Mathlib.Algebra.Lie.DirectSum\nimport Mathlib.Algebra.Lie.Semisimple.Basic\nimport Mathlib.FieldTheory.IsAlgClosed.Basic\n\nopen DirectSum\n\nlocal instance (priority := 100) {k V : Type} [Field k] [AddCommGroup V] [Module k V] :\n    LieRing (Module.End k V) :=\n  LieRing.ofAssociativeRing\n\n/-- An evolution algebra has a commutative bilinear product and a natural basis. -/\ndef KMVConjecture5.IsEvolutionAlgebra {k V : Type}\n    [Field k] [AddCommGroup V] [Module k V] (μ : V →ₗ[k] V →ₗ[k] V) : Prop :=\n  (∀ x y, μ x y = μ y x) ∧\n    ∃ (ι : Type) (b : Module.Basis ι k V), ∀ i j, i ≠ j → μ (b i) (b j) = 0\n\n/-- The linear derivations of the bilinear product, with the commutator bracket. -/\ndef KMVConjecture5.derivations {k V : Type} [Field k] [AddCommGroup V] [Module k V]\n    (μ : V →ₗ[k] V →ₗ[k] V) : LieSubalgebra k (Module.End k V) where\n  carrier := {D | ∀ x y, D (μ x y) = μ (D x) y + μ x (D y)}\n  zero_mem' := by\n    intro x y\n    simp\n  add_mem' := by\n    intro D₁ D₂ h₁ h₂ x y\n    simp only [Set.mem_ofPred_eq] at h₁ h₂\n    simp only [LinearMap.add_apply, map_add, h₁, h₂]\n    abel\n  smul_mem' := by\n    intro c D h x y\n    simp only [Set.mem_ofPred_eq] at h\n    simp only [LinearMap.smul_apply, map_smul, h, smul_add]\n  lie_mem' := by\n    intro D₁ D₂ h₁ h₂ x y\n    simp only [Set.mem_ofPred_eq] at h₁ h₂\n    simp only [Ring.lie_def, LinearMap.sub_apply, Module.End.mul_apply, map_sub, h₁, h₂, map_add]\n    abel\n\n/-- Kaygorodov–Martín González–Viruel, arXiv:2610.22248v1, §2.3, Conjecture 5. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k : Type) [Field k] [IsAlgClosed k] [CharZero k]\n    (V : Type) [AddCommGroup V] [Module k V] [FiniteDimensional k V]\n    (μ : V →ₗ[k] V →ₗ[k] V),\n    KMVConjecture5.IsEvolutionAlgebra μ →\n    LieAlgebra.IsSemisimple k (KMVConjecture5.derivations μ) →\n    ∃ (r : ℕ) (m : Fin r → ℕ), (∀ i, 3 ≤ m i) ∧\n      Nonempty\n        (KMVConjecture5.derivations μ ≃ₗ⁅k⁆\n          ⨁ i : Fin r, LieAlgebra.Orthogonal.so (Fin (m i)) k)\n",
+    "state": "preparing",
+    "target_digest": "8e1c422a68adfddd325829c28bbecffa3b603f8b26be27f863e38d8ca45c2479"
+  },
+  "target_id": "proposition"
+}
